@@ -1,0 +1,265 @@
+/* Patchway site. Colors and fonts follow the game's design guide (DESIGN.md). No external resources. */
+
+@font-face {
+  font-family: "Baloo 2";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/baloo2-extrabold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/nunito-bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/nunito-extrabold.woff2") format("woff2");
+}
+
+:root {
+  --background: #16142e;
+  --surface: #221f45;
+  --surface-2: #2a2650;
+  --line: #34306a;
+  --text: #ffffff;
+  --text-muted: #c9c5f0;
+  --accent: #ffd23f;
+  --success: #43d9b0;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Nunito", -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px 20px 40px;
+}
+
+/* ---- Header ---- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 8px 0 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--background);
+}
+
+.lang-jump {
+  margin: 0 0 20px;
+  font-size: 15px;
+}
+
+/* ---- Text ---- */
+
+h1,
+h2,
+h3 {
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 34px;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 24px;
+  margin: 32px 0 8px;
+}
+
+h3 {
+  font-size: 19px;
+  margin: 24px 0 4px;
+}
+
+p,
+ul {
+  margin: 0 0 14px;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+li::marker {
+  color: var(--accent);
+}
+
+strong {
+  font-weight: 800;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.lead {
+  font-size: 19px;
+}
+
+/* ---- Blocks ---- */
+
+.card {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 20px 22px;
+  margin: 20px 0;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.card h2:first-child,
+.card h3:first-child {
+  margin-top: 0;
+}
+
+.summary {
+  border-left: 6px solid var(--success);
+}
+
+.hero {
+  text-align: center;
+  padding: 16px 0 8px;
+}
+
+.hero img {
+  width: 128px;
+  height: 128px;
+  border-radius: 28px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin: 12px 0 4px;
+}
+
+.email {
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  word-break: break-all;
+}
+
+.divider {
+  border: 0;
+  border-top: 2px solid var(--line);
+  margin: 48px 0 32px;
+}
+
+/* ---- Footer ---- */
+
+.site-footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 2px solid var(--line);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.site-footer a {
+  color: var(--text-muted);
+}
+
+@media (max-width: 420px) {
+  body {
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+}
